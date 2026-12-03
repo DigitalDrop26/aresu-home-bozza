@@ -1,0 +1,72 @@
+FORMAGGI ARESU · BOZZA DEL NUOVO SITO
+Consegna del 3 dicembre 2026 · progetto DROP
+
+Bozza navigabile del sito: https://alessiogranella.github.io/aresu-home-bozza/
+I file di questo zip sono gli stessi della bozza online.
+
+
+PAGINE
+
+  index.html        Home
+  azienda.html      Azienda
+  formaggi.html     Formaggi (catalogo, 24 prodotti, galleria per formato)
+  territorio.html   Territorio
+  cheesebar.html    Cheese bar (3 punti vendita con mappa)
+
+HTML statico: CSS e JavaScript sono dentro ogni pagina, non c'è un passaggio di build.
+Per vederlo in locale basta aprire index.html, oppure avviare un server
+nella cartella (es. «python3 -m http.server»).
+
+
+CARTELLE
+
+  img/              tutte le immagini usate dalle pagine (solo quelle)
+  img/produzione/   foto della produzione dallo shooting del 19/11/2026 (vedi sotto)
+  img/still/        foto prodotto definitive (2200 px)
+  img/scontornati-v2/  formaggi scontornati della home (WebP trasparenti)
+  video/            video della home: desktop, mobile e fotogramma di apertura
+  font/             Montserrat e Questrial con le loro licenze OFL
+
+
+LIBRERIE ESTERNE (da CDN)
+
+  GSAP 3.12.5 + ScrollTrigger   animazioni allo scorrimento
+  Lenis 1.1.13                  scorrimento fluido
+  Vimeo                         spot nella pagina Territorio
+  Google Maps (embed)           mappe nella pagina Cheese bar
+
+
+CARATTERI
+
+  Titoli: Loew (Light, Bold, Black), carattere del brand.
+  È un font commerciale, la licenza è del cliente: NON è nello zip.
+  In attesa dei file, i titoli usano Montserrat.
+  Per attivare Loew: mettere i file in font/ e aggiungere in testa al CSS di ogni pagina
+
+    @font-face { font-family: 'Loew'; font-weight: 300; font-display: swap; src: url('font/Loew-Light.otf') format('opentype'); }
+    @font-face { font-family: 'Loew'; font-weight: 700; font-display: swap; src: url('font/Loew-Bold.otf') format('opentype'); }
+    @font-face { font-family: 'Loew'; font-weight: 900; font-display: swap; src: url('font/Loew-Black.otf') format('opentype'); }
+
+  Testo: Questrial (OFL, incluso).
+
+
+DA SAPERE PRIMA DELLA MESSA ONLINE
+
+1. Le foto in img/produzione/ sono PROVINI (circa 1900 px).
+   Quando arrivano gli export definitivi dal fotografo, basta sostituire i file
+   tenendo lo stesso nome (EL8A + numero dello scatto).
+   Fanno eccezione le foto di gruppo EL8A7252 e EL8A7262: sono mostrate
+   intere, con il riquadro nelle proporzioni dello scatto. Se il definitivo
+   ha proporzioni diverse, va aggiornato l'aspect-ratio indicato nell'HTML.
+
+2. Cheese bar: i testi dei tre locali, l'introduzione, le visite guidate e gli
+   orari di Marconi ed Elmas sono SEGNAPOSTO. Vanno sostituiti con i testi del cliente.
+
+3. Da confermare col cliente: indirizzo di Donori (Via Is Arenas n° 3 o n° 5)
+   e dominio (.it o .com).
+
+4. Tutte le pagine hanno <meta name="robots" content="noindex, nofollow">:
+   va tolto quando il sito diventa quello ufficiale.
+
+
+Foto e video © Formaggi Aresu Srl Artigiana.

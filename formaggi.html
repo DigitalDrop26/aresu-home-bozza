@@ -443,6 +443,26 @@ p { margin: 0; }
 .prodotto:nth-of-type(even) .prodotto__testo, .prodotto:nth-of-type(even) .prodotto__dati { grid-column: 1; }
 .prodotto__foto img { width: 100%; height: auto; mix-blend-mode: multiply; transition: transform 1.2s var(--ease); }
 .prodotto:hover .prodotto__foto img:not(.sigillo) { transform: scale(1.04); }
+.prodotto__foto:not(.prodotto__foto--varianti):has(img[src*="/still/"]) { aspect-ratio: 3 / 2; background: #cfc4b6; }
+.prodotto__foto:not(.prodotto__foto--varianti) img[src*="/still/"] { height: 100%; object-fit: cover; mix-blend-mode: normal; }
+.prodotto__foto.prodotto__foto--varianti { display: block; aspect-ratio: auto; background: none; overflow: visible; }
+.varianti__scena { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; background: #cfc4b6; overflow: hidden; }
+.varianti__scena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; opacity: 0; transition: opacity .5s var(--ease); }
+.varianti__scena img.attiva { opacity: 1; }
+.prodotto:hover .prodotto__foto--varianti img:not(.sigillo) { transform: none; }
+.varianti__miniature { display: grid; width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.varianti__miniature button { all: unset; cursor: pointer; display: block; }
+.varianti__miniature button img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; mix-blend-mode: normal; opacity: .55; transition: opacity .3s; }
+.varianti__miniature button:hover img, .varianti__miniature button[aria-pressed="true"] img { opacity: 1; }
+.varianti__miniature span { display: block; margin-top: 8px; padding-bottom: 6px; border-bottom: 2px solid transparent; font: 700 10px/1.3 var(--titoli); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted); overflow-wrap: anywhere; }
+.varianti__miniature button[aria-pressed="true"] span { color: var(--ar-arancio); border-color: var(--ar-arancio); }
+.varianti__miniature button:focus-visible { outline: 2px solid var(--ar-arancio); outline-offset: 3px; }
+.prodotto__dati li[data-variante] { transition: color .3s; }
+.prodotto__dati li.attiva { color: var(--ar-arancio); }
+@media (max-width: 760px) {
+  .varianti__miniature { padding: 0 var(--g); gap: 6px; align-items: start; }
+  .varianti__miniature span { font-size: 9px; letter-spacing: .04em; overflow-wrap: anywhere; hyphens: auto; }
+}
 .prodotto__foto .sigillo { width: 30%; height: auto; opacity: .35; mix-blend-mode: normal; object-fit: contain; }
 .prodotto h4 { font: 700 clamp(26px, 2.8vw, 40px)/1.08 var(--titoli); letter-spacing: .08em; text-transform: uppercase; color: var(--ar-arancio); margin: 0; }
 .prodotto h4 sup { font-size: .4em; font-weight: 300; margin-left: 2px; vertical-align: top; }
@@ -512,75 +532,75 @@ p { margin: 0; }
         <button role="tab" id="t-caprino" aria-controls="c-caprino" aria-selected="false" tabindex="-1">Caprino<sup>4</sup></button>
         <button role="tab" id="t-misti" aria-controls="c-misti" aria-selected="false" tabindex="-1">Formaggi misti<sup>4</sup></button>
         <button role="tab" id="t-ricotta" aria-controls="c-ricotta" aria-selected="false" tabindex="-1">Ricotta<sup>2</sup></button>
-        <button role="tab" id="t-specialita" aria-controls="c-specialita" aria-selected="false" tabindex="-1">Specialità<sup>8</sup></button>
+        <button role="tab" id="t-specialita" aria-controls="c-specialita" aria-selected="false" tabindex="-1">Specialità<sup>5</sup></button>
       </div>
       <div role="tabpanel" id="c-pecorino" aria-labelledby="t-pecorino">
         <div class="cat-intro"><h3>Pecorino</h3><p>Dai freschissimi agli stagionati, il nostro assortimento di pecorini copre tutte le esigenze commerciali, garantendo alto valore aggiunto in ogni fascia. I nostri classici stagionati non subiscono trattamenti con conservanti in crosta. La stagionatura a crosta naturale, fatta come da tradizione, alla vecchia maniera, è una nostra grande peculiarità.</p></div>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img class="sigillo" src="img/sigillo-linea-marrone.svg" alt=""></div>
-            <div class="prodotto__testo"><h4>Pecorino primo sale</h4><span class="prodotto__sotto">Pecorino primo sale</span><p>Pecorino tradizionale italiano, senza stagionatura, solo tutto il gusto del formaggio appena prodotto. Ottimo con verdure fresche e insalate.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Senza stagionatura</dd><dt>Formati</dt><dd><ul><li><span>Forma – 2 kg</span></li></ul></dd></dl>
-          </article>
-          <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-ricercata.jpg" alt="Ricercata" loading="lazy"></div>
+            <div class="prodotto__foto"><img src="img/still/ricercata.jpg" alt="Ricercata" loading="lazy"></div>
             <div class="prodotto__testo"><h4>Ricercata<sup>®</sup></h4><span class="prodotto__sotto">Pecorino dolce</span><p>Pecorino dolce a pasta molle, maturazione 20-30 giorni. Crosta liscia e sottile di colore bianco. Pasta bianca, morbida, compatta. Consumo ideale da tavola.</p></div>
             <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>20–30 giorni</dd><dt>Formati</dt><dd><ul><li><span>1/4 – 500 gr</span></li><li><span>Forma – 2 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-originale.jpg" alt="Originale®" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/originale-07.jpg" alt="Originale, 0,7 kg" loading="lazy" data-variante="07"><img src="img/still/originale-35.jpg" alt="Originale, 3,5 kg" loading="lazy" class="attiva" data-variante="35"></div><div class="varianti__miniature" aria-label="Formati di Originale"><button type="button" aria-pressed="false" data-variante="07"><img src="img/still/originale-07.jpg" alt="" loading="lazy"><span>0,7 kg</span></button><button type="button" aria-pressed="true" data-variante="35"><img src="img/still/originale-35.jpg" alt="" loading="lazy"><span>3,5 kg</span></button></div></div>
             <div class="prodotto__testo"><h4>Originale<sup>®</sup></h4><span class="prodotto__sotto">Pecorino fresco</span><p>Pecorino fresco, maturazione 20-30 giorni. Disponibile in tre formati differenti per ogni esigenza commerciale. Pasta elastica, ideale da arrosto, per esaltarne le caratteristiche organolettiche.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>20–30 giorni</dd><dt>Formati</dt><dd><ul><li><span>1/8 – 400 gr</span></li><li><span>Forma dm 10 – 700 gr</span></li><li><span>Forma dm 16 – 1,2 kg</span></li><li><span>Forma dm 22 – 3,4 kg</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>20–30 giorni</dd><dt>Formati</dt><dd><ul><li data-variante="07"><span>Forma – 0,7 kg</span></li><li data-variante="35" class="attiva"><span>Forma – 3,5 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-risveglio.jpg" alt="Risveglio®" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/risveglio-18.jpg" alt="Risveglio, 1,8 kg" loading="lazy" data-variante="18"><img src="img/still/risveglio-28.jpg" alt="Risveglio, 2,8 kg" loading="lazy" data-variante="28"><img src="img/still/risveglio-33.jpg" alt="Risveglio, 3,3 kg" loading="lazy" class="attiva" data-variante="33"></div><div class="varianti__miniature" aria-label="Formati di Risveglio"><button type="button" aria-pressed="false" data-variante="18"><img src="img/still/risveglio-18.jpg" alt="" loading="lazy"><span>1,8 kg</span></button><button type="button" aria-pressed="false" data-variante="28"><img src="img/still/risveglio-28.jpg" alt="" loading="lazy"><span>2,8 kg</span></button><button type="button" aria-pressed="true" data-variante="33"><img src="img/still/risveglio-33.jpg" alt="" loading="lazy"><span>3,3 kg</span></button></div></div>
             <div class="prodotto__testo"><h4>Risveglio<sup>®</sup></h4><span class="prodotto__sotto">Pecorino semistagionato</span><p>Pecorino da tavola, a crosta naturale. Stagionatura di 3 mesi garantiti. Pastoso, con un aroma completo. Ideale come antipasto.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>3 mesi</dd><dt>Formati</dt><dd><ul><li><span>1/8 – 350 g</span></li><li><span>Forma dm 20 – 2,7 kg</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>3 mesi</dd><dt>Formati</dt><dd><ul><li data-variante="18"><span>Forma – 1,8 kg</span></li><li data-variante="28"><span>Forma – 2,8 kg</span></li><li data-variante="33" class="attiva"><span>Forma – 3,3 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-la-goccia.jpg" alt="La Goccia®" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/la-goccia-15.jpg" alt="La Goccia, 1,5 kg" loading="lazy" data-variante="15"><img src="img/still/la-goccia-25.jpg" alt="La Goccia, 2,5 kg" loading="lazy" data-variante="25"><img src="img/still/la-goccia-3.jpg" alt="La Goccia, 3 kg" loading="lazy" class="attiva" data-variante="3"></div><div class="varianti__miniature" aria-label="Formati di La Goccia"><button type="button" aria-pressed="false" data-variante="15"><img src="img/still/la-goccia-15.jpg" alt="" loading="lazy"><span>1,5 kg</span></button><button type="button" aria-pressed="false" data-variante="25"><img src="img/still/la-goccia-25.jpg" alt="" loading="lazy"><span>2,5 kg</span></button><button type="button" aria-pressed="true" data-variante="3"><img src="img/still/la-goccia-3.jpg" alt="" loading="lazy"><span>3 kg</span></button></div></div>
             <div class="prodotto__testo"><h4>La Goccia<sup>®</sup></h4><span class="prodotto__sotto">Pecorino stagionato classico</span><p>Pecorino stagionato classico, con una maturazione di minimo 7 mesi, si posiziona tra le migliori marche italiane del segmento. Pasta compatta, gusto deciso ma equilibrato. Si presta alla grattugia.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Minimo 7 mesi</dd><dt>Formati</dt><dd><ul><li><span>1/8 – 350 g</span></li><li><span>Forma dm 20 – 2,4 kg</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Minimo 7 mesi</dd><dt>Formati</dt><dd><ul><li data-variante="15"><span>Forma – 1,5 kg</span></li><li data-variante="25"><span>Forma – 2,5 kg</span></li><li data-variante="3" class="attiva"><span>Forma – 3 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-nobile.jpg" alt="Nobile" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/nobile-naturale.jpg" alt="Nobile, crosta naturale" loading="lazy" data-variante="naturale"><img src="img/still/nobile-nera.jpg" alt="Nobile, crosta nera" loading="lazy" data-variante="nera"><img src="img/still/nobile-5.jpg" alt="Nobile, 5 kg" loading="lazy" class="attiva" data-variante="5"></div><div class="varianti__miniature" aria-label="Formati di Nobile"><button type="button" aria-pressed="false" data-variante="naturale"><img src="img/still/nobile-naturale.jpg" alt="" loading="lazy"><span>Crosta naturale</span></button><button type="button" aria-pressed="false" data-variante="nera"><img src="img/still/nobile-nera.jpg" alt="" loading="lazy"><span>Crosta nera</span></button><button type="button" aria-pressed="true" data-variante="5"><img src="img/still/nobile-5.jpg" alt="" loading="lazy"><span>5 kg</span></button></div></div>
             <div class="prodotto__testo"><h4>Nobile<sup>®</sup></h4><span class="prodotto__sotto">Pecorino stagionato superiore</span><p>Lavorazione tradizionale sarda per un pecorino stagionato superiore, prodotto con il caglio in pasta di agnello sardo. Stagionatura 7 mesi. Pasta compatta, friabile. Gusto superiore, con accenni di piccante.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>7 mesi</dd><dt>Formati</dt><dd><ul><li><span>1/4 – 600 g</span></li><li><span>Forma – 2,4 kg</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>7 mesi</dd><dt>Formati</dt><dd><ul><li data-variante="naturale"><span>Forma crosta naturale – 2,5 kg</span></li><li data-variante="nera"><span>Forma crosta nera – 2,5 kg</span></li><li data-variante="5" class="attiva"><span>Forma – 5 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-arrocca.jpg" alt="Arrocca" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/arrocca-035.jpg" alt="Arrocca, 0,35 kg" loading="lazy" data-variante="035"><img src="img/still/arrocca-075.jpg" alt="Arrocca, 0,75 kg" loading="lazy" class="attiva" data-variante="075"></div><div class="varianti__miniature" aria-label="Formati di Arrocca"><button type="button" aria-pressed="false" data-variante="035"><img src="img/still/arrocca-035.jpg" alt="" loading="lazy"><span>0,35 kg</span></button><button type="button" aria-pressed="true" data-variante="075"><img src="img/still/arrocca-075.jpg" alt="" loading="lazy"><span>0,75 kg</span></button></div></div>
             <div class="prodotto__testo"><h4>Arrocca<sup>®</sup></h4><span class="prodotto__sotto">Pecorino stravecchio riserva</span><p>L’eccellenza, selezionata solo dalla famiglia Aresu viene accompagnata ad una maturazione che può arrivare anche ai 3 anni. In questo lungo periodo, il pecorino Arrocca® si migliora, portando il gusto al confine della perfezione.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Fino a 3 anni</dd><dt>Formati</dt><dd><ul><li><span>1/4 – 700 gr</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Fino a 3 anni</dd><dt>Formati</dt><dd><ul><li data-variante="035"><span>Confezione – 0,35 kg</span></li><li data-variante="075" class="attiva"><span>Confezione – 0,75 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img class="sigillo" src="img/sigillo-linea-marrone.svg" alt=""></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/brunu-18.jpg" alt="Brunu, 1,8 kg" loading="lazy" data-variante="18"><img src="img/still/brunu-28.jpg" alt="Brunu, 2,8 kg" loading="lazy" class="attiva" data-variante="28"></div><div class="varianti__miniature" aria-label="Formati di Brunu"><button type="button" aria-pressed="false" data-variante="18"><img src="img/still/brunu-18.jpg" alt="" loading="lazy"><span>1,8 kg</span></button><button type="button" aria-pressed="true" data-variante="28"><img src="img/still/brunu-28.jpg" alt="" loading="lazy"><span>2,8 kg</span></button></div></div>
             <div class="prodotto__testo"><h4>Brunu</h4><span class="prodotto__sotto">Pecorino</span><p>Pecorino da tavola, dal colore accattivante e dai formati tradizionali italiani. Stagionatura 30-40 giorni. Pasta media, ottimo da antipasto.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>30–40 giorni</dd><dt>Formati</dt><dd><ul><li><span>Forma – 1,8 kg</span></li><li><span>Forma – 2,8 kg</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>30–40 giorni</dd><dt>Formati</dt><dd><ul><li data-variante="18"><span>Forma – 1,8 kg</span></li><li data-variante="28" class="attiva"><span>Forma – 2,8 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-romano-dop.jpg" alt="Pecorino Romano DOP" loading="lazy"></div>
+            <div class="prodotto__foto"><img src="img/still/primo-sale.jpg" alt="Pecorino primo sale" loading="lazy"></div>
+            <div class="prodotto__testo"><h4>Pecorino primo sale</h4><span class="prodotto__sotto">Pecorino primo sale</span><p>Pecorino tradizionale italiano, senza stagionatura, solo tutto il gusto del formaggio appena prodotto. Ottimo con verdure fresche e insalate.</p></div>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Senza stagionatura</dd><dt>Formati</dt><dd><ul><li><span>Forma – 2 kg</span></li></ul></dd></dl>
+          </article>
+          <article class="prodotto" data-entra>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/romano-dop-bianca.jpg" alt="Pecorino Romano DOP, crosta bianca" loading="lazy" class="attiva" data-variante="bianca"><img src="img/still/romano-dop-porzionato.jpg" alt="Pecorino Romano DOP, porzionato" loading="lazy" data-variante="porzionato"><img src="img/still/romano-dop-03.jpg" alt="Pecorino Romano DOP, 0,3 kg" loading="lazy" data-variante="03"></div><div class="varianti__miniature" aria-label="Formati di Pecorino Romano DOP"><button type="button" aria-pressed="true" data-variante="bianca"><img src="img/still/romano-dop-bianca.jpg" alt="" loading="lazy"><span>Crosta bianca</span></button><button type="button" aria-pressed="false" data-variante="porzionato"><img src="img/still/romano-dop-porzionato.jpg" alt="" loading="lazy"><span>Porzionato</span></button><button type="button" aria-pressed="false" data-variante="03"><img src="img/still/romano-dop-03.jpg" alt="" loading="lazy"><span>0,3 kg</span></button></div></div>
             <div class="prodotto__testo"><h4>Pecorino Romano DOP</h4><span class="prodotto__sotto">Pecorino semistagionato</span><p>Come vuole la tradizione italiana, disciplinato dalla DOP, questo prodotto si distingue per le ottime performance da grattugia. Disponibile in diversi formati per ogni esigenza commerciale.</p></div>
-            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>1/48 – 350 gr</span></li><li><span>1/8 – 3 kg</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li data-variante="bianca" class="attiva"><span>Forma crosta bianca – 25 kg</span></li><li><span>Forma crosta nera – 25 kg</span></li><li><span>Porzionato – 6,5 kg</span></li><li><span>Porzionato – 3,2 kg</span></li><li data-variante="03"><span>Porzionato – 0,3 kg</span></li></ul></dd></dl>
           </article>
       </div>
       <div role="tabpanel" id="c-caprino" aria-labelledby="t-caprino" hidden>
         <div class="cat-intro"><h3>Caprino</h3><p>Un prodotto in cui crediamo da più di 50 anni, ancor prima che le caratteristiche nutrizionali dei formaggi caprini fossero conosciute e valorizzate. Conosciamo le montagne da cui proviene la materia prima, ne valorizziamo le caratteristiche nutrizionali, creando un formaggio di qualità superiore.</p></div>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-ideale.jpg" alt="Ideale®" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/ideale-07.jpg" alt="Ideale, 0,7 kg" loading="lazy" data-variante="07"><img src="img/still/ideale-12.jpg" alt="Ideale, 1,2 kg" loading="lazy" data-variante="12"><img src="img/still/ideale-3.jpg" alt="Ideale, 3 kg" loading="lazy" class="attiva" data-variante="3"></div><div class="varianti__miniature" aria-label="Formati di Ideale"><button type="button" aria-pressed="false" data-variante="07"><img src="img/still/ideale-07.jpg" alt="" loading="lazy"><span>0,7 kg</span></button><button type="button" aria-pressed="false" data-variante="12"><img src="img/still/ideale-12.jpg" alt="" loading="lazy"><span>1,2 kg</span></button><button type="button" aria-pressed="true" data-variante="3"><img src="img/still/ideale-3.jpg" alt="" loading="lazy"><span>3 kg</span></button></div></div>
             <div class="prodotto__testo"><h4>Ideale<sup>®</sup></h4><span class="prodotto__sotto">Caprino fresco</span><p>Caprino fresco, con 30 giorni di maturazione. Pasta bianca ed elastica, dal gusto delicato e leggero. Ottimo in cucina.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>30 giorni</dd><dt>Formati</dt><dd><ul><li><span>1/8 – 350 gr</span></li><li><span>Forma dm 10 – 700 gr</span></li><li><span>Forma dm 16 – 1,0 kg</span></li><li><span>Forma dm 20 – 2,8 kg</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>30 giorni</dd><dt>Formati</dt><dd><ul><li data-variante="07"><span>Forma – 0,7 kg</span></li><li data-variante="12"><span>Forma – 1,2 kg</span></li><li data-variante="3" class="attiva"><span>Forma – 3 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-aresti.jpg" alt="Aresti®" loading="lazy"></div>
+            <div class="prodotto__foto"><img src="img/still/aresti.jpg" alt="Aresti®" loading="lazy"></div>
             <div class="prodotto__testo"><h4>Aresti<sup>®</sup></h4><span class="prodotto__sotto">Caprino semistagionato</span><p>Caprino da tavola. Stagionatura di 3 mesi. Crosta naturale, consistenza friabile, gusto equilibrato e ricco di note aromatiche.</p></div>
             <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>3 mesi</dd><dt>Formati</dt><dd><ul><li><span>1/8 – 300 gr</span></li><li><span>Forma dm 20 – 2,6 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-selvaggio.jpg" alt="Selvaggio®" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/selvaggio-naturale.jpg" alt="Selvaggio, crosta naturale" loading="lazy" class="attiva" data-variante="naturale"><img src="img/still/selvaggio-nera.jpg" alt="Selvaggio, crosta nera" loading="lazy" data-variante="nera"></div><div class="varianti__miniature" aria-label="Formati di Selvaggio"><button type="button" aria-pressed="true" data-variante="naturale"><img src="img/still/selvaggio-naturale.jpg" alt="" loading="lazy"><span>Crosta naturale</span></button><button type="button" aria-pressed="false" data-variante="nera"><img src="img/still/selvaggio-nera.jpg" alt="" loading="lazy"><span>Crosta nera</span></button></div></div>
             <div class="prodotto__testo"><h4>Selvaggio<sup>®</sup></h4><span class="prodotto__sotto">Caprino stagionato</span><p>Caprino stagionato classico. Matura per almeno 7 mesi nei nostri locali, sviluppando un aroma unico, completo e stabile.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Almeno 7 mesi</dd><dt>Formati</dt><dd><ul><li><span>1/8 – 250 g</span></li><li><span>Forma dm 20 – 2,4 kg</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Almeno 7 mesi</dd><dt>Formati</dt><dd><ul><li data-variante="naturale" class="attiva"><span>Forma crosta naturale – 2,7 kg</span></li><li data-variante="nera"><span>Forma crosta nera – 2,7 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img class="sigillo" src="img/sigillo-linea-marrone.svg" alt=""></div>
+            <div class="prodotto__foto"><img src="img/still/grancapresu.jpg" alt="Grancapresu®" loading="lazy"></div>
             <div class="prodotto__testo"><h4>Grancapresu<sup>®</sup></h4><span class="prodotto__sotto">Caprino stagionato superiore</span><p>Caprino stagionato superiore a lunga maturazione. Stagionato almeno 12 mesi, sviluppa un aroma intenso. Note armoniose della macchia mediterranea. Ideale in qualsiasi momento del pasto.</p></div>
             <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Almeno 12 mesi</dd><dt>Formati</dt><dd><ul><li><span>Forma – 6 kg</span></li></ul></dd></dl>
           </article>
@@ -588,50 +608,50 @@ p { margin: 0; }
       <div role="tabpanel" id="c-misti" aria-labelledby="t-misti" hidden>
         <div class="cat-intro"><h3>Formaggi misti</h3><p>Le note dolci del latte fresco di mucca locale si uniscono al sapore del latte di pecora. I prodotti stagionano su assi di legno massello, che imprimono una firma indelebile su ogni forma. In questa categoria, spicca il Granaresu, top di gamma, ormai un riferimento nel mercato nazionale ed internazionale.</p></div>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-trifoglio.jpg" alt="Trifoglio®" loading="lazy"></div>
-            <div class="prodotto__testo"><h4>Trifoglio<sup>®</sup></h4><span class="prodotto__sotto">Formaggio misto vaccino – ovino</span><p>Formaggio molle, stagionatura 20-30 gg. Pasta elastica ed adesiva. Gusto dolce. Disponibile in diversi formati, ideale in cucina ed arrosto.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>20–30 giorni</dd><dt>Formati</dt><dd><ul><li><span>1/8 – 350 gr</span></li><li><span>Forma intera – 3,4 kg</span></li></ul></dd></dl>
-          </article>
-          <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img class="sigillo" src="img/sigillo-linea-marrone.svg" alt=""></div>
-            <div class="prodotto__testo"><h4>Formaggio primo sale</h4><span class="prodotto__sotto">Primo sale misto</span><p>Formaggio tradizionale italiano, senza stagionatura. Gusto dolce, profumo delicato. Ideale accompagnato da verdure e fresche insalate.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Senza stagionatura</dd><dt>Formati</dt><dd><ul><li><span>Forma – 2 kg</span></li></ul></dd></dl>
-          </article>
-          <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-montesu.jpg" alt="Montesu®" loading="lazy"></div>
-            <div class="prodotto__testo"><h4>Montesu<sup>®</sup></h4><span class="prodotto__sotto">Formaggio da tavola misto vaccino – ovino</span><p>Formaggio da tavola stagionato tre mesi. Pasta grassa, adesiva, che abbina il dolce del latte di mucca, al gusto unico del latte di pecora.</p></div>
-            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>3 mesi</dd><dt>Formati</dt><dd><ul><li><span>1/8 – 350 gr</span></li><li><span>Forma intera – 3,4 kg</span></li></ul></dd></dl>
-          </article>
-          <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-granaresu.jpg" alt="Granaresu®" loading="lazy"></div>
+            <div class="prodotto__foto"><img src="img/still/granaresu.jpg" alt="Granaresu®" loading="lazy"></div>
             <div class="prodotto__testo"><h4>Granaresu<sup>®</sup></h4><span class="prodotto__sotto">Formaggio misto superiore a lunga maturazione</span><p>Superiore a lunga maturazione, stagionato almeno 12 mesi. Dolce al palato con un sapore deciso e persistente. Ricorda aromi di latte fresco e fieno appena tagliato. Pasta granulosa, friabile, compatta. Valido per ogni momento del pasto o come contorno.</p></div>
             <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Almeno 12 mesi</dd><dt>Formati</dt><dd><ul><li><span>Forma – 6 kg</span></li></ul></dd></dl>
+          </article>
+          <article class="prodotto" data-entra>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/trifoglio-07.jpg" alt="Trifoglio, 0,7 kg" loading="lazy" data-variante="07"><img src="img/still/trifoglio-2.jpg" alt="Trifoglio, 2 kg" loading="lazy" data-variante="2"><img src="img/still/trifoglio-35.jpg" alt="Trifoglio, 3,5 kg" loading="lazy" class="attiva" data-variante="35"></div><div class="varianti__miniature" aria-label="Formati di Trifoglio"><button type="button" aria-pressed="false" data-variante="07"><img src="img/still/trifoglio-07.jpg" alt="" loading="lazy"><span>0,7 kg</span></button><button type="button" aria-pressed="false" data-variante="2"><img src="img/still/trifoglio-2.jpg" alt="" loading="lazy"><span>2 kg</span></button><button type="button" aria-pressed="true" data-variante="35"><img src="img/still/trifoglio-35.jpg" alt="" loading="lazy"><span>3,5 kg</span></button></div></div>
+            <div class="prodotto__testo"><h4>Trifoglio<sup>®</sup></h4><span class="prodotto__sotto">Formaggio misto vaccino – ovino</span><p>Formaggio molle, stagionatura 20-30 gg. Pasta elastica ed adesiva. Gusto dolce. Disponibile in diversi formati, ideale in cucina ed arrosto.</p></div>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>20–30 giorni</dd><dt>Formati</dt><dd><ul><li data-variante="07"><span>Forma – 0,7 kg</span></li><li data-variante="2"><span>Forma – 2 kg</span></li><li data-variante="35" class="attiva"><span>Forma – 3,5 kg</span></li></ul></dd></dl>
+          </article>
+          <article class="prodotto" data-entra>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/montesu-07.jpg" alt="Montesu, 0,7 kg" loading="lazy" data-variante="07"><img src="img/still/montesu-28.jpg" alt="Montesu, 2,8 kg" loading="lazy" data-variante="28"><img src="img/still/montesu-3.jpg" alt="Montesu, 3 kg" loading="lazy" class="attiva" data-variante="3"></div><div class="varianti__miniature" aria-label="Formati di Montesu"><button type="button" aria-pressed="false" data-variante="07"><img src="img/still/montesu-07.jpg" alt="" loading="lazy"><span>0,7 kg</span></button><button type="button" aria-pressed="false" data-variante="28"><img src="img/still/montesu-28.jpg" alt="" loading="lazy"><span>2,8 kg</span></button><button type="button" aria-pressed="true" data-variante="3"><img src="img/still/montesu-3.jpg" alt="" loading="lazy"><span>3 kg</span></button></div></div>
+            <div class="prodotto__testo"><h4>Montesu<sup>®</sup></h4><span class="prodotto__sotto">Formaggio da tavola misto vaccino – ovino</span><p>Formaggio da tavola stagionato tre mesi. Pasta grassa, adesiva, che abbina il dolce del latte di mucca, al gusto unico del latte di pecora.</p></div>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>3 mesi</dd><dt>Formati</dt><dd><ul><li data-variante="07"><span>Forma – 0,7 kg</span></li><li data-variante="28"><span>Forma – 2,8 kg</span></li><li data-variante="3" class="attiva"><span>Forma – 3 kg</span></li></ul></dd></dl>
+          </article>
+          <article class="prodotto" data-entra>
+            <div class="prodotto__foto"><img src="img/still/primo-sale.jpg" alt="Formaggio primo sale" loading="lazy"></div>
+            <div class="prodotto__testo"><h4>Formaggio primo sale</h4><span class="prodotto__sotto">Primo sale misto</span><p>Formaggio tradizionale italiano, senza stagionatura. Gusto dolce, profumo delicato. Ideale accompagnato da verdure e fresche insalate.</p></div>
+            <dl class="prodotto__dati"><dt>Stagionatura</dt><dd>Senza stagionatura</dd><dt>Formati</dt><dd><ul><li><span>Forma – 2 kg</span></li></ul></dd></dl>
           </article>
       </div>
       <div role="tabpanel" id="c-ricotta" aria-labelledby="t-ricotta" hidden>
         <div class="cat-intro"><h3>Ricotta</h3><p>La ricotta fatta alla vecchia maniera: fuoco e sale marino di Sardegna. Nessun additivo, né panna o grassi, solo sapienza e mani esperte. Garantiamo a tutta l’ampia gamma, dalle fresche alle stagionate, un valore ed un gusto inconfondibile e tradizionale.</p></div>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-ricordo.jpg" alt="Ricordo®" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/ricordo-15.jpg" alt="Ricordo, 1,5 kg" loading="lazy" class="attiva" data-variante="15"><img src="img/still/ricordo-classica.jpg" alt="Ricordo, classica" loading="lazy" data-variante="classica"><img src="img/still/ricordo-peperoncino.jpg" alt="Ricordo, peperoncino" loading="lazy" data-variante="peperoncino"><img src="img/still/ricordo-affumicata.jpg" alt="Ricordo, affumicata" loading="lazy" data-variante="affumicata"></div><div class="varianti__miniature" aria-label="Formati di Ricordo"><button type="button" aria-pressed="true" data-variante="15"><img src="img/still/ricordo-15.jpg" alt="" loading="lazy"><span>1,5 kg</span></button><button type="button" aria-pressed="false" data-variante="classica"><img src="img/still/ricordo-classica.jpg" alt="" loading="lazy"><span>Classica</span></button><button type="button" aria-pressed="false" data-variante="peperoncino"><img src="img/still/ricordo-peperoncino.jpg" alt="" loading="lazy"><span>Peperoncino</span></button><button type="button" aria-pressed="false" data-variante="affumicata"><img src="img/still/ricordo-affumicata.jpg" alt="" loading="lazy"><span>Affumicata</span></button></div></div>
             <div class="prodotto__testo"><h4>Ricordo<sup>®</sup></h4><span class="prodotto__sotto">Ricotta pecorina stagionata</span><p>Ricotta pecorina stagionata, lavorata esclusivamente a mano con sale marino locale. Disponibile per consumo da tavola, e nei piccoli formati da grattugia e al peperoncino biologico.</p></div>
-            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>Cono – 400 gr</span></li><li><span>Cono peperoncino biologico – 400 gr</span></li><li><span>1/2 – 0,9 kg</span></li><li><span>Forma classica – 1,8 kg</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li data-variante="15" class="attiva"><span>Forma – 1,5 kg</span></li><li data-variante="classica"><span>Cono classica – 0,4 kg</span></li><li data-variante="peperoncino"><span>Cono al peperoncino – 0,4 kg</span></li><li data-variante="affumicata"><span>Cono affumicata – 0,4 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-selvaggia.jpg" alt="Selvaggia" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/selvaggia-15.jpg" alt="Selvaggia, 1,5 kg" loading="lazy" class="attiva" data-variante="15"><img src="img/still/selvaggia-04.jpg" alt="Selvaggia, 0,4 kg" loading="lazy" data-variante="04"></div><div class="varianti__miniature" aria-label="Formati di Selvaggia"><button type="button" aria-pressed="true" data-variante="15"><img src="img/still/selvaggia-15.jpg" alt="" loading="lazy"><span>1,5 kg</span></button><button type="button" aria-pressed="false" data-variante="04"><img src="img/still/selvaggia-04.jpg" alt="" loading="lazy"><span>0,4 kg</span></button></div></div>
             <div class="prodotto__testo"><h4>Selvaggia<sup>®</sup></h4><span class="prodotto__sotto">Ricotta caprina stagionata</span><p>Ricotta caprina stagionata. Sempre più apprezzata per la sua leggerezza, abbina un gusto delicato alla duttilità di utilizzo.</p></div>
-            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>1/2 – 0,9 kg</span></li><li><span>Forma – 1,8 kg</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li data-variante="15" class="attiva"><span>Forma – 1,5 kg</span></li><li data-variante="04"><span>Cono – 0,4 kg</span></li></ul></dd></dl>
           </article>
       </div>
       <div role="tabpanel" id="c-specialita" aria-labelledby="t-specialita" hidden>
         <div class="cat-intro"><h3>Specialità</h3><p>In Sardegna il mondo dei formaggi è un vero e proprio universo. Fin dall’era nuragica le popolazioni locali trasformavano il fresco latte in tanti modi e varianti. La famiglia Aresu aggiorna costantemente la gamma con delizie innovative legate alla tradizione casearia sarda: creme spalmabili, grattugiati e formaggi freschi aromatizzati.</p></div>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-rustico.jpg" alt="Rustico Aresu" loading="lazy"></div>
+            <div class="prodotto__foto"><img src="img/still/rustico.jpg" alt="Rustico Aresu" loading="lazy"></div>
             <div class="prodotto__testo"><h4>Rustico Aresu<sup>®</sup></h4><span class="prodotto__sotto">Crema di pecorino</span><p>Crema di pecorino, dalla consistenza rugosa, nel formato unico e caratteristico. Gusto molto intenso dovuto alla selezione di solo formaggi stagionati che non vengono rielaborati così da tenere intatto il gusto deciso dei formaggi maturi.</p></div>
             <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>Forma classica – 450 gr</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-stuzzicante.jpg" alt="Stuzzicante" loading="lazy"></div>
+            <div class="prodotto__foto prodotto__foto--varianti"><div class="varianti__scena"><img src="img/still/stuzzicante-classico.jpg" alt="Stuzzicante classico, coperchio e vasetto da 200 gr" loading="lazy" class="attiva" data-variante="classico"><img src="img/still/stuzzicante-piccante.jpg" alt="Stuzzicante piccante, coperchio e vasetto da 200 gr" loading="lazy" data-variante="piccante"><img src="img/still/stuzzicante-peperoncino.jpg" alt="Stuzzicante peperoncino, coperchio e vasetto da 200 gr" loading="lazy" data-variante="peperoncino"><img src="img/still/stuzzicante-caprino.jpg" alt="Stuzzicante caprino, coperchio e vasetto da 200 gr" loading="lazy" data-variante="caprino"><img src="img/still/stuzzicante-tartufo-nero.jpg" alt="Stuzzicante tartufo nero, coperchio e vasetto da 200 gr" loading="lazy" data-variante="tartufo-nero"></div><div class="varianti__miniature" aria-label="Varianti di Stuzzicante"><button type="button" aria-pressed="true" data-variante="classico"><img src="img/still/stuzzicante-classico.jpg" alt="" loading="lazy"><span>Classico</span></button><button type="button" aria-pressed="false" data-variante="piccante"><img src="img/still/stuzzicante-piccante.jpg" alt="" loading="lazy"><span>Piccante</span></button><button type="button" aria-pressed="false" data-variante="peperoncino"><img src="img/still/stuzzicante-peperoncino.jpg" alt="" loading="lazy"><span>Peperoncino</span></button><button type="button" aria-pressed="false" data-variante="caprino"><img src="img/still/stuzzicante-caprino.jpg" alt="" loading="lazy"><span>Caprino</span></button><button type="button" aria-pressed="false" data-variante="tartufo-nero"><img src="img/still/stuzzicante-tartufo-nero.jpg" alt="" loading="lazy"><span>Tartufo nero</span></button></div></div>
             <div class="prodotto__testo"><h4>Stuzzicante<sup>®</sup></h4><span class="prodotto__sotto">Crema di formaggi</span><p>Crema di formaggi, disponibile in tante varianti, anche personalizzate, per le moderne esigenze della ristorazione. Pratico e gusto stuzzicante.</p></div>
-            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>Classico – 200 gr</span></li><li><span>Piccante – 200 gr</span></li><li><span>Peperoncino – 200 gr</span></li><li><span>Caprino – 200 gr</span></li></ul></dd></dl>
+            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li data-variante="classico" class="attiva"><span>Classico – 200 gr</span></li><li data-variante="piccante"><span>Piccante – 200 gr</span></li><li data-variante="peperoncino"><span>Peperoncino – 200 gr</span></li><li data-variante="caprino"><span>Caprino – 200 gr</span></li><li data-variante="tartufo-nero"><span>Tartufo nero – 200 gr</span></li><li><span>Ristorazione classico – 1 kg</span></li><li><span>Ristorazione piccante – 1 kg</span></li><li><span>Ristorazione tartufo nero – 1 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
             <div class="prodotto__foto"><img src="img/p-mix-grattugiato.jpg" alt="Mix grattugiato" loading="lazy"></div>
@@ -639,29 +659,14 @@ p { margin: 0; }
             <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>Bustina – 100 gr</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img class="sigillo" src="img/sigillo-linea-marrone.svg" alt=""></div>
+            <div class="prodotto__foto"><img src="img/still/erborinau.jpg" alt="Erborinau®" loading="lazy"></div>
             <div class="prodotto__testo"><h4>Erborinau<sup>®</sup></h4><span class="prodotto__sotto">Formaggio erborinato</span><p>Formaggio erborinato “crosta lavata”, dal grande carattere. Pasta grassa e burrosa. Affinato nei nostri locali, sotto sapienti cure, capaci di esaltare le caratteristiche del fresco latte sardo.</p></div>
             <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>Forma – 7 kg</span></li></ul></dd></dl>
           </article>
           <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-pepe-nero.jpg" alt="Pepe nero" loading="lazy"></div>
+            <div class="prodotto__foto"><img src="img/still/pepe-nero.jpg" alt="Pepe nero" loading="lazy"></div>
             <div class="prodotto__testo"><h4>Pepe nero</h4><span class="prodotto__sotto">Formaggio speziato al pepe nero</span><p>Pecorino e pepe nero: storico abbinamento che lega la Sardegna alle regioni meridionali dell’Italia. È qui che questo connubio viene maggiormente apprezzato.</p></div>
             <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>1/8 – 350 gr</span></li></ul></dd></dl>
-          </article>
-          <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-erba-cipollina.jpg" alt="Erba cipollina" loading="lazy"></div>
-            <div class="prodotto__testo"><h4>Erba cipollina</h4><span class="prodotto__sotto">Formaggio speziato all’erba cipollina</span><p>Provalo arrosto, quando il dolce del formaggio si abbina al gusto sobrio dell’erba cipollina.</p></div>
-            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>1/8 – 350 gr</span></li></ul></dd></dl>
-          </article>
-          <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img src="img/p-peperoncino-bio.jpg" alt="Peperoncino bio" loading="lazy"></div>
-            <div class="prodotto__testo"><h4>Peperoncino bio</h4><span class="prodotto__sotto">Formaggio speziato al peperoncino BIO</span><p>Formaggio speziato al peperoncino biologico. Prodotto in Sardegna.</p></div>
-            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>1/8 – 350 gr</span></li></ul></dd></dl>
-          </article>
-          <article class="prodotto" data-entra>
-            <div class="prodotto__foto"><img class="sigillo" src="img/sigillo-linea-marrone.svg" alt=""></div>
-            <div class="prodotto__testo"><h4>Rotolino Aresu<sup>®</sup></h4><span class="prodotto__sotto">Formaggio molle</span><p>Una gamma di formaggini freschi arricchiti con spezie e gusti della tradizione mediterranea: la novità Formaggi Aresu del 2020. Formato pratico da 200gr a peso variabile, ideale per libero servizio e gastronomia take away.</p></div>
-            <dl class="prodotto__dati"><dt>Formati</dt><dd><ul><li><span>Aglio, erba cipollina, timo, peperoncino, affumicato, caprino, tartufo nero – 200 gr</span></li></ul></dd></dl>
           </article>
       </div>
       <div class="nota-prodotti">
@@ -758,6 +763,20 @@ p { margin: 0; }
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
+</script>
+<script>
+/* Schede con più varianti (Stuzzicante): una foto per ogni formato. */
+document.querySelectorAll('.prodotto__foto--varianti').forEach(function (box) {
+  var scheda = box.closest('.prodotto');
+  var bottoni = box.querySelectorAll('.varianti__miniature button');
+  bottoni.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.dataset.variante;
+      bottoni.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      scheda.querySelectorAll('[data-variante]:not(button)').forEach(function (el) { el.classList.toggle('attiva', el.dataset.variante === v); });
+    });
+  });
+});
 </script>
 </body>
 </html>

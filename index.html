@@ -128,11 +128,9 @@ p { margin: 0; }
 .racconto cite { display: block; margin-top: 28px; font: 700 11px/1.5 var(--titoli); font-style: normal; letter-spacing: .2em; text-transform: uppercase; color: var(--fg-muted); }
 .racconto__lato h2 { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.12; margin: 18px 0 20px; letter-spacing: -.015em; }
 .racconto__lato > p { margin-bottom: 28px; }
-.fotogrammi { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; margin: 40px 0 0; }
+.fotogrammi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 40px 0 0; }
 .fotogrammi figure { margin: 0; }
 .fotogrammi .foto { aspect-ratio: 4 / 3; }
-.fotogrammi figure:first-child { grid-column: 1 / -1; }
-.fotogrammi figure:first-child .foto { aspect-ratio: 12 / 5; }
 .fotogrammi .bn img { filter: grayscale(1); }
 .fotogrammi figcaption { font-size: 12px; color: var(--fg-muted); margin-top: 8px; }
 .mani { margin: clamp(64px, 8vw, 120px) auto 0; max-width: 30ch; text-align: center; font: 400 clamp(20px, 2vw, 28px)/1.4 var(--testo); text-transform: uppercase; letter-spacing: .06em; color: var(--ar-marrone); }
@@ -233,8 +231,8 @@ p { margin: 0; }
 .cantina__testa { text-align: center; margin-bottom: clamp(48px, 6vw, 88px); }
 .cantina__testa h2 { font-size: clamp(36px, 4.6vw, 68px); line-height: 1.05; margin-top: 18px; letter-spacing: -.025em; }
 .evidenze { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 44px); }
-.evidenza { text-decoration: none; display: block; }
-.evidenza:nth-child(2) { margin-top: clamp(48px, 10vw, 180px); }
+.evidenza { text-decoration: none; display: block; margin: 0; }
+.evidenza:nth-child(even) { margin-top: clamp(48px, 10vw, 180px); }
 .evidenza .foto { aspect-ratio: 4 / 5; }
 .evidenza .foto img { height: 118%; margin-top: -9%; }  /* margine per il parallasse interno */
 .evidenza__meta { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; margin-top: 22px; align-items: baseline; }
@@ -246,7 +244,7 @@ p { margin: 0; }
 .persone { padding-bottom: var(--s); overflow: hidden; }
 .striscia { display: flex; gap: clamp(12px, 1.6vw, 24px); width: max-content; padding-inline: var(--g); }
 .striscia .foto { height: clamp(260px, 38vw, 520px); flex: none; }
-.striscia .larga { aspect-ratio: 16 / 10; } .striscia .alta { aspect-ratio: 3 / 4; }
+.striscia .larga { aspect-ratio: 16 / 10; } .striscia .intera { aspect-ratio: 1868 / 1051; } .striscia .alta { aspect-ratio: 3 / 4; }
 .persone__corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(56px, 7vw, 104px); }
 .persone__corpo h2 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.06; margin-top: 18px; letter-spacing: -.02em; }
 .persone__corpo blockquote { margin: 0 0 40px; font: 400 clamp(20px, 1.8vw, 26px)/1.45 var(--testo); color: var(--ar-cacao); }
@@ -370,7 +368,7 @@ p { margin: 0; }
   .passo h3 { margin-top: 8px; }
 
   .evidenze { grid-template-columns: 1fr; gap: 56px; }
-  .evidenza:nth-child(2) { margin-top: 0; }
+  .evidenza:nth-child(even) { margin-top: 0; }
   .luoghi { grid-template-columns: 1fr; }
   .dove .foto { margin-inline: calc(var(--g) * -1); }
   .piede__griglia { grid-template-columns: 1fr; gap: 36px; }
@@ -425,7 +423,7 @@ p { margin: 0; }
           <a class="link" href="formaggi.html" data-entra>Scopri i formaggi <span aria-hidden="true">→</span></a>
         </div>
         <div class="hero__schede" data-entra>
-          <a class="hero__scheda" href="formaggi.html"><img src="img/cat-pecorino.jpg" alt=""><span><b>I nostri formaggi</b><span>Una vasta gamma di prodotti</span></span></a>
+          <a class="hero__scheda" href="formaggi.html"><img src="img/still/montesu.jpg" alt=""><span><b>I nostri formaggi</b><span>Una vasta gamma di prodotti</span></span></a>
           <a class="hero__scheda" href="azienda.html"><img src="img/storia-1917.jpg" alt="" style="filter:grayscale(1)"><span><b>La storia</b><span>Il valore della storia</span></span></a>
         </div>
       </div>
@@ -471,7 +469,6 @@ p { margin: 0; }
         <div class="fotogrammi">
           <figure data-entra><div class="foto" data-rivela><img src="img/tre-generazioni.jpg" alt="Tre uomini attorno a un tavolo con forme di formaggio" loading="lazy"></div></figure>
           <figure data-entra><div class="foto" data-rivela><img src="img/nonno-nipote.jpg" alt="Due uomini controllano una forma tra le scaffalature di stagionatura" loading="lazy" style="object-position:55% 50%"></div></figure>
-          <figure data-entra><div class="foto bn" data-rivela><img src="img/storia-1917.jpg" alt="Foto storica, Donori 1917" loading="lazy"></div><figcaption>Donori 1917</figcaption></figure>
         </div>
       </div>
     </div>
@@ -481,16 +478,16 @@ p { margin: 0; }
   <!-- VETRINA: I FORMAGGI CHE FLUTTUANO -->
   <section class="vetrina" aria-labelledby="vetrina-titolo">
     <div class="fluttua" aria-hidden="true">
-      <img class="v1" src="img/scontornati/granaresu.webp" alt="" data-velocita="-0.5">
-      <img class="v2 sfocato" src="img/scontornati/la-goccia.webp" alt="" data-velocita="-1.4">
-      <img class="v3" src="img/scontornati/ideale.webp" alt="" data-velocita="-0.8">
-      <img class="v4 sfocato" src="img/scontornati/aresti.webp" alt="" data-velocita="-1.6">
-      <img class="v5" src="img/scontornati/montesu.webp" alt="" data-velocita="-1.0">
-      <img class="v6" src="img/scontornati/ricordo-peperoncino.webp" alt="" data-velocita="-0.6">
-      <img class="v7" src="img/scontornati/originale.webp" alt="" data-velocita="-1.2">
-      <img class="v8 sfocato" src="img/scontornati/trifoglio.webp" alt="" data-velocita="-1.8">
-      <img class="v9" src="img/scontornati/risveglio.webp" alt="" data-velocita="-0.7">
-      <img class="v10 sfocato" src="img/scontornati/ricordo.webp" alt="" data-velocita="-1.5">
+      <img class="v1" src="img/scontornati-v2/granaresu.webp" alt="" data-velocita="-0.5">
+      <img class="v2 sfocato" src="img/scontornati-v2/la-goccia.webp" alt="" data-velocita="-1.4">
+      <img class="v3" src="img/scontornati-v2/ideale.webp" alt="" data-velocita="-0.8">
+      <img class="v4 sfocato" src="img/scontornati-v2/aresti.webp" alt="" data-velocita="-1.6">
+      <img class="v5" src="img/scontornati-v2/montesu.webp" alt="" data-velocita="-1.0">
+      <img class="v6" src="img/scontornati-v2/ricordo-peperoncino.webp" alt="" data-velocita="-0.6">
+      <img class="v7" src="img/scontornati-v2/originale.webp" alt="" data-velocita="-1.2">
+      <img class="v8 sfocato" src="img/scontornati-v2/trifoglio.webp" alt="" data-velocita="-1.8">
+      <img class="v9" src="img/scontornati-v2/risveglio.webp" alt="" data-velocita="-0.7">
+      <img class="v10 sfocato" src="img/scontornati-v2/ricordo.webp" alt="" data-velocita="-1.5">
     </div>
     <div class="vetrina__testo">
       <div class="occhiello" data-entra>Il catalogo</div>
@@ -514,10 +511,10 @@ p { margin: 0; }
         <div class="gesti__avanzamento" aria-hidden="true"><i></i></div>
       </div>
       <div class="gesti__immagini">
-        <div class="foto bn"><img src="img/storia-1917.jpg" alt="Foto storica, Donori 1917" loading="lazy"></div>
-        <div class="foto"><img src="img/forme-salamoia.jpg" alt="Forme di formaggio nel sale" loading="lazy"></div>
+        <div class="foto"><img src="img/produzione/EL8A7132.jpg" alt="Il latte in caldaia mosso dall’agitatore" loading="lazy"></div>
+        <div class="foto"><img src="img/produzione/EL8A7034.jpg" alt="Mani che lavorano la cagliata nella caldaia" loading="lazy" style="object-position:30% 50%"></div>
         <div class="foto"><img src="img/forme-buio.jpg" alt="Forme in stagionatura nella penombra" loading="lazy"></div>
-        <div class="foto"><img src="img/tavole.jpg" alt="Forme sulle tavole di legno" loading="lazy"></div>
+        <div class="foto"><img src="img/produzione/EL8A7095.jpg" alt="Due mani sollevano una forma fresca dalla fuscella" loading="lazy" style="object-position:60% 50%"></div>
       </div>
     </div>
   </section>
@@ -531,14 +528,14 @@ p { margin: 0; }
       </div>
       <div class="evidenze">
         <a class="evidenza" href="#" data-entra>
-          <div class="foto" data-rivela><img src="img/mani-giorgio.jpg" alt="Le mani di Giorgio Aresu e Arrocca" loading="lazy" data-parallasse></div>
-          <div class="evidenza__meta"><b>Arrocca<sup>®</sup></b><span>Pecorino stravecchio riserva</span>
-            <p>Le mani di Giorgio Aresu e Arrocca. L’eccellenza, selezionata dalla Famiglia Aresu, viene accompagnata ad una maturazione che può arrivare anche ai 3 anni.</p></div>
-        </a>
-        <a class="evidenza" href="#" data-entra>
           <div class="foto" data-rivela><img src="img/ricotta-cono.jpg" alt="Una ricotta Ricordo al peperoncino tenuta in mano" loading="lazy" data-parallasse></div>
           <div class="evidenza__meta"><b>Ricordo<sup>®</sup> al peperoncino</b><span>Ricotta pecorina stagionata</span>
             <p>Lavorata esclusivamente a mano con sale marino locale. Disponibile per consumo da tavola e nei piccoli formati da grattugia, con aggiunta di peperoncino biologico. Un sapore d’altri tempi che farà fare un tuffo nel passato ai più nostalgici.</p></div>
+        </a>
+        <a class="evidenza" href="#" data-entra>
+          <div class="foto" data-rivela><img src="img/mani-giorgio.jpg" alt="Le mani di Giorgio Aresu e Arrocca" loading="lazy" data-parallasse></div>
+          <div class="evidenza__meta"><b>Arrocca<sup>®</sup></b><span>Pecorino stravecchio riserva</span>
+            <p>Le mani di Giorgio Aresu e Arrocca. L’eccellenza, selezionata dalla Famiglia Aresu, viene accompagnata ad una maturazione che può arrivare anche ai 3 anni.</p></div>
         </a>
       </div>
     </div>
@@ -547,12 +544,14 @@ p { margin: 0; }
   <!-- PERSONE: STRISCIA ORIZZONTALE -->
   <section class="persone scura">
     <div class="striscia" id="striscia">
-      <div class="foto larga"><img src="img/famiglia.jpg" alt="Il gruppo di Formaggi Aresu davanti alle scaffalature di stagionatura" loading="lazy"></div>
-      <div class="foto alta"><img src="img/cantina-mano.jpg" alt="Una mano su una forma in stagionatura" loading="lazy"></div>
+      <div class="foto larga"><img src="img/produzione/EL8A7073.jpg" alt="Un casaro al lavoro tra le fuscelle, visto dalla porta" loading="lazy"></div>
       <div class="foto larga"><img src="img/assaggio.jpg" alt="Un uomo annusa un campione di formaggio davanti al fuoco" loading="lazy"></div>
-      <div class="foto alta"><img src="img/forma-mani.jpg" alt="Una forma fresca tra le mani" loading="lazy"></div>
-      <div class="foto larga"><img src="img/banco.jpg" alt="Il taglio di una forma al banco" loading="lazy"></div>
+      <div class="foto larga"><img src="img/produzione/EL8A6952.jpg" alt="Due forme fresche nella penombra del caseificio" loading="lazy"></div>
+      <div class="foto larga"><img src="img/produzione/EL8A7053.jpg" alt="Una mano preme la cagliata nella fuscella" loading="lazy"></div>
+      <div class="foto alta"><img src="img/produzione/EL8A6997.jpg" alt="Una mano strizza il caglio in pasta" loading="lazy"></div>
       <div class="foto alta"><img src="img/sonda.jpg" alt="Una sonda estrae un campione da una forma" loading="lazy"></div>
+      <div class="foto alta"><img src="img/produzione/EL8A7206.jpg" alt="Una mano in guanto riempie di ricotta una fuscella" loading="lazy"></div>
+      <div class="foto alta"><img src="img/produzione/EL8A7110.jpg" alt="Due mani girano una forma nella fuscella" loading="lazy"></div>
     </div>
     <div class="wrap persone__corpo">
       <div><div class="occhiello" data-entra>Persone, lavoro, passione</div><h2 data-righe><span class="riga"><span>Un gruppo di artigiani veri,</span></span><span class="riga"><span>una grande famiglia.</span></span></h2></div>
@@ -573,7 +572,7 @@ p { margin: 0; }
       <div>
         <div class="occhiello" data-entra>Dove trovarci</div>
         <h2 data-righe><span class="riga"><span>A Donori e a Cagliari</span></span></h2>
-        <div class="foto" data-rivela><img src="img/forme-buio.jpg" alt="Forme in stagionatura nella penombra" loading="lazy" data-parallasse></div>
+        <div class="foto" data-rivela><img src="img/produzione/EL8A7091.jpg" alt="Una mano toglie una forma fresca dalla fuscella" loading="lazy" data-parallasse style="object-position:50% 22%"></div>
       </div>
       <div class="luoghi">
         <div class="luogo" data-entra><h3>Punto vendita Donori</h3><p>Via Is Arenas 3<br>09040 Donori (SU)<br><a href="tel:+393911112700">+39 391 111 2700</a></p>
