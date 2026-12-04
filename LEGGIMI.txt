@@ -1,5 +1,5 @@
 FORMAGGI ARESU · BOZZA DEL NUOVO SITO
-Consegna del 3 dicembre 2026 · progetto DROP
+Consegna del 2026-12-04 · progetto DROP
 
 Bozza navigabile del sito: https://alessiogranella.github.io/aresu-home-bozza/
 I file di questo zip sono gli stessi della bozza online.
@@ -38,15 +38,7 @@ LIBRERIE ESTERNE (da CDN)
 
 CARATTERI
 
-  Titoli: Loew (Light, Bold, Black), carattere del brand.
-  È un font commerciale, la licenza è del cliente: NON è nello zip.
-  In attesa dei file, i titoli usano Montserrat.
-  Per attivare Loew: mettere i file in font/ e aggiungere in testa al CSS di ogni pagina
-
-    @font-face { font-family: 'Loew'; font-weight: 300; font-display: swap; src: url('font/Loew-Light.otf') format('opentype'); }
-    @font-face { font-family: 'Loew'; font-weight: 700; font-display: swap; src: url('font/Loew-Bold.otf') format('opentype'); }
-    @font-face { font-family: 'Loew'; font-weight: 900; font-display: swap; src: url('font/Loew-Black.otf') format('opentype'); }
-
+  Titoli: Montserrat (OFL, incluso), carattere scelto per tutti i titoli del sito.
   Testo: Questrial (OFL, incluso).
 
 
@@ -55,6 +47,8 @@ DA SAPERE PRIMA DELLA MESSA ONLINE
 1. Le foto in img/produzione/ sono PROVINI (circa 1900 px).
    Quando arrivano gli export definitivi dal fotografo, basta sostituire i file
    tenendo lo stesso nome (EL8A + numero dello scatto).
+   Le foto salatura.jpg e coltello.jpg sono invece già definitive
+   (1600 x 2000 px, ottimizzate per il web).
    Fanno eccezione le foto di gruppo EL8A7252 e EL8A7262: sono mostrate
    intere, con il riquadro nelle proporzioni dello scatto. Se il definitivo
    ha proporzioni diverse, va aggiornato l'aspect-ratio indicato nell'HTML.
